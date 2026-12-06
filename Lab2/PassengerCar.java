@@ -13,7 +13,7 @@ public class PassengerCar extends TrainCar {
     }
 
     @Override
-    public String getTypeName() {return "пассажирский";}
+    public String getTypeName() { return "пассажирский"; }
 
     @Override
     public double getTotalWeight() {
@@ -31,7 +31,7 @@ public class PassengerCar extends TrainCar {
         if (count < 0) {
             throw new IllegalArgumentException(getNumber() + ": число пассажиров не может быть отрицательным");
         }
-        int boarded = Math.min(count, getFreeSeats());
+        int boarded = Math.min(count, countFreeSeats());
         passengers += boarded;
         return count - boarded;
     }
@@ -45,15 +45,15 @@ public class PassengerCar extends TrainCar {
         return left;
     }
 
-    public int getFreeSeats() {
+    public int countFreeSeats() {
         return seatCount - passengers;
     }
 
-    public String getCarClass() {return carClass;}
+    public String getCarClass() { return carClass; }
 
-    public int getSeatCount() {return seatCount;}
+    public int getSeatCount() { return seatCount; }
 
-    public int getPassengers() {return passengers;}
+    public int getPassengers() { return passengers; }
 
     public void setCarClass(String carClass) {
         if (carClass == null || carClass.isBlank()) {

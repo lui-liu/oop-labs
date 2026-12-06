@@ -25,6 +25,9 @@ public class PassengerCarWorks extends CarriageWorks {
     }
 
     public void retool(String carClass, int seatsPerCar) {
+        if (seatsPerCar <= 0) {
+            throw new IllegalArgumentException(getName() + ": число мест должно быть больше нуля");
+        }
         setCarClass(carClass);
         setSeatsPerCar(seatsPerCar);
         System.out.println(getName() + ": линия переналажена на класс «" + carClass
@@ -45,11 +48,11 @@ public class PassengerCarWorks extends CarriageWorks {
         return (int) Math.ceil((double) passengers / seatsPerCar);
     }
 
-    public String getCarClass() {return carClass;}
+    public String getCarClass() { return carClass; }
 
-    public int getSeatsPerCar() {return seatsPerCar;}
+    public int getSeatsPerCar() { return seatsPerCar; }
 
-    public double getCarEmptyWeight() {return carEmptyWeight;}
+    public double getCarEmptyWeight() { return carEmptyWeight; }
 
     public void setCarClass(String carClass) {
         if (carClass == null || carClass.isBlank()) {

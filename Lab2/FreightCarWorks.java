@@ -25,6 +25,9 @@ public class FreightCarWorks extends CarriageWorks {
     }
 
     public void retool(String cargoType, double maxLoad) {
+        if (maxLoad <= 0) {
+            throw new IllegalArgumentException(getName() + ": грузоподъёмность должна быть больше нуля");
+        }
         setCargoType(cargoType);
         setMaxLoad(maxLoad);
         System.out.println(getName() + ": линия переналажена под груз «" + cargoType
@@ -45,11 +48,11 @@ public class FreightCarWorks extends CarriageWorks {
         return (int) Math.ceil(tons / maxLoad);
     }
 
-    public String getCargoType() {return cargoType;}
+    public String getCargoType() { return cargoType; }
 
-    public double getMaxLoad() {return maxLoad;}
+    public double getMaxLoad() { return maxLoad; }
 
-    public double getCarEmptyWeight() {return carEmptyWeight;}
+    public double getCarEmptyWeight() { return carEmptyWeight; }
 
     public void setCargoType(String cargoType) {
         if (cargoType == null || cargoType.isBlank()) {

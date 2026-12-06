@@ -11,7 +11,7 @@ public class FreightCar extends TrainCar {
     }
 
     @Override
-    public String getTypeName() {return "грузовой";}
+    public String getTypeName() { return "грузовой"; }
 
     @Override
     public double getTotalWeight() {
@@ -23,7 +23,7 @@ public class FreightCar extends TrainCar {
         super.describe();
         System.out.println("Груз: " + cargoType
                 + ", загрузка: " + currentLoad + "/" + maxLoad + " т"
-                + " (" + Math.round(getLoadPercent()) + "%)");
+                + " (" + Math.round(calculateLoadPercent()) + "%)");
     }
 
     public double load(double tons) {
@@ -41,15 +41,15 @@ public class FreightCar extends TrainCar {
         return removed;
     }
 
-    public double getLoadPercent() {
+    public double calculateLoadPercent() {
         return currentLoad / maxLoad * 100;
     }
 
-    public String getCargoType() {return cargoType;}
+    public String getCargoType() { return cargoType; }
 
-    public double getMaxLoad() {return maxLoad;}
+    public double getMaxLoad() { return maxLoad; }
 
-    public double getCurrentLoad() {return currentLoad;}
+    public double getCurrentLoad() { return currentLoad; }
 
     public void setCargoType(String cargoType) {
         if (cargoType == null || cargoType.isBlank()) {

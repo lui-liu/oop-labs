@@ -30,7 +30,7 @@ classDiagram
         -int producedCount
         #createCar(String number)* TrainCar
         +produceCar(String number) TrainCar
-        +getRemainingPlan() int
+        +calculateRemainingPlan() int
         +describe()
     }
     TrainCar <|-- PassengerCar
@@ -47,9 +47,9 @@ classDiagram
 | Класс | Атрибуты | Собственные методы (без геттеров и сеттеров) |
 |---|---|---|
 | `TrainCar` | number, emptyWeight, coupled | describe, couple, uncouple |
-| `PassengerCar` | carClass, seatCount, passengers | boardPassengers, disembarkPassengers, getFreeSeats |
-| `FreightCar` | cargoType, maxLoad, currentLoad | load, unload, getLoadPercent |
-| `CarriageWorks` | name, plan, producedCount | produceCar, getRemainingPlan, describe (+ фабричный метод createCar) |
+| `PassengerCar` | carClass, seatCount, passengers | boardPassengers, disembarkPassengers, countFreeSeats |
+| `FreightCar` | cargoType, maxLoad, currentLoad | load, unload, calculateLoadPercent |
+| `CarriageWorks` | name, plan, producedCount | produceCar, calculateRemainingPlan, describe (+ фабричный метод createCar) |
 | `PassengerCarWorks` | carClass, seatsPerCar, carEmptyWeight | retool, calculateSeats, carsNeededFor |
 | `FreightCarWorks` | cargoType, maxLoad, carEmptyWeight | retool, calculateTotalLoad, carsNeededFor |
 

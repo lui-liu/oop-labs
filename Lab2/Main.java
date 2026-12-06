@@ -31,18 +31,18 @@ public class Main {
         int notBoarded = coupe.boardPassengers(40);
         System.out.println("Не хватило мест: " + notBoarded);
         System.out.println("Вышло пассажиров: " + coupe.disembarkPassengers(6));
-        System.out.println("Свободных мест: " + coupe.getFreeSeats());
+        System.out.println("Свободных мест: " + coupe.countFreeSeats());
 
         System.out.println("\n=== Методы FreightCar ===");
         FreightCar coalCar = (FreightCar) cars[1];
         double notLoaded = coalCar.load(75);
         System.out.println("Не поместилось груза: " + notLoaded + " т");
-        System.out.println("Загрузка: " + Math.round(coalCar.getLoadPercent()) + "%");
+        System.out.println("Загрузка: " + Math.round(coalCar.calculateLoadPercent()) + "%");
         System.out.println("Выгружено: " + coalCar.unload() + " т");
 
         System.out.println("\n=== Методы CarriageWorks ===");
         passengerWorks.produceCar("003");
-        System.out.println("Осталось по плану: " + passengerWorks.getRemainingPlan());
+        System.out.println("Осталось по плану: " + passengerWorks.calculateRemainingPlan());
         passengerWorks.describe();
 
         System.out.println("\n=== Методы PassengerCarWorks ===");

@@ -19,7 +19,7 @@ public abstract class CarriageWorks {
         return car;
     }
 
-    public int getRemainingPlan() {
+    public int calculateRemainingPlan() {
         return Math.max(0, plan - producedCount);
     }
 
@@ -28,11 +28,11 @@ public abstract class CarriageWorks {
                 + ", выпущено: " + producedCount + " из " + plan + " по плану");
     }
 
-    public String getName() {return name;}
+    public String getName() { return name; }
 
-    public int getPlan() {return plan;}
+    public int getPlan() { return plan; }
 
-    public int getProducedCount() {return producedCount;}
+    public int getProducedCount() { return producedCount; }
 
     public void setName(String name) {
         if (name == null || name.isBlank()) {

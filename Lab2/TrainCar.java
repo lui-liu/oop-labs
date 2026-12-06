@@ -38,11 +38,11 @@ public abstract class TrainCar {
         System.out.println("Вагон №" + number + " отцеплен");
     }
 
-    public String getNumber() {return number;}
+    public String getNumber() { return number; }
 
-    public double getEmptyWeight() {return emptyWeight;}
+    public double getEmptyWeight() { return emptyWeight; }
 
-    public boolean isCoupled() {return coupled;}
+    public boolean isCoupled() { return coupled; }
 
     public void setNumber(String number) {
         if (number == null || number.isBlank()) {
